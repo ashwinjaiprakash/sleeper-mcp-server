@@ -54,7 +54,13 @@ class SleeperClient:
     - Proper timeout and error handling
     - Typed responses using Pydantic models
     """
-    
+
+    # The projections host rejects non-browser user-agents with HTTP 403.
+    _BROWSER_UA = (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+    )
+
     def __init__(
         self,
         base_url: str = "https://api.sleeper.app/v1",
@@ -401,15 +407,30 @@ class SleeperClient:
         The projections host rejects non-browser user-agents (HTTP 403), so a
         browser User-Agent is sent for this request.
         """
-        browser_ua = (
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-        )
         data = await self._make_request(
             "GET", f"/projections/nfl/{season}/{week}",
             params={"season_type": season_type},
             base_url="https://api.sleeper.com",
-            headers={"User-Agent": browser_ua},
+            headers={"User-Agent": self._BROWSER_UA},
+        )
+        return data or []
+
+    async def get_season_projections(
+        self, season: str, positions: List[str], season_type: str = "regular"
+    ) -> List[Dict[str, Any]]:
+        """Get season-level projection rows from api.sleeper.com.
+
+        Distinct from get_projections (which is week-scoped): this endpoint is
+        position-scoped and carries the per-format ADP fields -- adp_std,
+        adp_half_ppr, adp_ppr, adp_2qb, adp_rookie, adp_dynasty_* -- where the
+        weekly endpoint carries only adp_dd_ppr. Repeated position[] params are
+        unioned server-side, so all positions come back in one request.
+        """
+        data = await self._make_request(
+            "GET", f"/projections/nfl/{season}",
+            params={"season_type": season_type, "position[]": list(positions)},
+            base_url="https://api.sleeper.com",
+            headers={"User-Agent": self._BROWSER_UA},
         )
         return data or []
 
