@@ -1,0 +1,1640 @@
+[
+{
+"week": 1,
+"home": "CAR",
+"away": "CHI",
+"game_id": "202610105"
+},
+{
+"week": 1,
+"home": "CIN",
+"away": "TB",
+"game_id": "202610107"
+},
+{
+"week": 1,
+"home": "DET",
+"away": "NO",
+"game_id": "202610111"
+},
+{
+"week": 1,
+"home": "HOU",
+"away": "BUF",
+"game_id": "202610113"
+},
+{
+"week": 1,
+"home": "IND",
+"away": "BAL",
+"game_id": "202610114"
+},
+{
+"week": 1,
+"home": "JAX",
+"away": "CLE",
+"game_id": "202610115"
+},
+{
+"week": 1,
+"home": "KC",
+"away": "DEN",
+"game_id": "202610116"
+},
+{
+"week": 1,
+"home": "MIN",
+"away": "GB",
+"game_id": "202610120"
+},
+{
+"week": 1,
+"home": "NYG",
+"away": "DAL",
+"game_id": "202610123"
+},
+{
+"week": 1,
+"home": "LV",
+"away": "MIA",
+"game_id": "202610125"
+},
+{
+"week": 1,
+"home": "PHI",
+"away": "WAS",
+"game_id": "202610126"
+},
+{
+"week": 1,
+"home": "PIT",
+"away": "ATL",
+"game_id": "202610128"
+},
+{
+"week": 1,
+"home": "LAC",
+"away": "ARI",
+"game_id": "202610129"
+},
+{
+"week": 1,
+"home": "SEA",
+"away": "NE",
+"game_id": "202610130"
+},
+{
+"week": 1,
+"home": "LAR",
+"away": "SF",
+"game_id": "202610132"
+},
+{
+"week": 1,
+"home": "TEN",
+"away": "NYJ",
+"game_id": "202610134"
+},
+{
+"week": 2,
+"home": "ARI",
+"away": "SEA",
+"game_id": "202610201"
+},
+{
+"week": 2,
+"home": "ATL",
+"away": "CAR",
+"game_id": "202610202"
+},
+{
+"week": 2,
+"home": "BAL",
+"away": "NO",
+"game_id": "202610203"
+},
+{
+"week": 2,
+"home": "BUF",
+"away": "DET",
+"game_id": "202610204"
+},
+{
+"week": 2,
+"home": "CHI",
+"away": "MIN",
+"game_id": "202610206"
+},
+{
+"week": 2,
+"home": "DAL",
+"away": "WAS",
+"game_id": "202610209"
+},
+{
+"week": 2,
+"home": "DEN",
+"away": "JAX",
+"game_id": "202610210"
+},
+{
+"week": 2,
+"home": "HOU",
+"away": "CIN",
+"game_id": "202610213"
+},
+{
+"week": 2,
+"home": "KC",
+"away": "IND",
+"game_id": "202610216"
+},
+{
+"week": 2,
+"home": "NE",
+"away": "PIT",
+"game_id": "202610221"
+},
+{
+"week": 2,
+"home": "NYJ",
+"away": "GB",
+"game_id": "202610224"
+},
+{
+"week": 2,
+"home": "LAC",
+"away": "LV",
+"game_id": "202610229"
+},
+{
+"week": 2,
+"home": "SF",
+"away": "MIA",
+"game_id": "202610231"
+},
+{
+"week": 2,
+"home": "LAR",
+"away": "NYG",
+"game_id": "202610232"
+},
+{
+"week": 2,
+"home": "TB",
+"away": "CLE",
+"game_id": "202610233"
+},
+{
+"week": 2,
+"home": "TEN",
+"away": "PHI",
+"game_id": "202610234"
+},
+{
+"week": 3,
+"home": "BUF",
+"away": "LAC",
+"game_id": "202610304"
+},
+{
+"week": 3,
+"home": "CHI",
+"away": "PHI",
+"game_id": "202610306"
+},
+{
+"week": 3,
+"home": "CLE",
+"away": "CAR",
+"game_id": "202610308"
+},
+{
+"week": 3,
+"home": "DAL",
+"away": "BAL",
+"game_id": "202610309"
+},
+{
+"week": 3,
+"home": "DEN",
+"away": "LAR",
+"game_id": "202610310"
+},
+{
+"week": 3,
+"home": "DET",
+"away": "NYJ",
+"game_id": "202610311"
+},
+{
+"week": 3,
+"home": "GB",
+"away": "ATL",
+"game_id": "202610312"
+},
+{
+"week": 3,
+"home": "IND",
+"away": "HOU",
+"game_id": "202610314"
+},
+{
+"week": 3,
+"home": "JAX",
+"away": "NE",
+"game_id": "202610315"
+},
+{
+"week": 3,
+"home": "MIA",
+"away": "KC",
+"game_id": "202610319"
+},
+{
+"week": 3,
+"home": "NO",
+"away": "LV",
+"game_id": "202610322"
+},
+{
+"week": 3,
+"home": "NYG",
+"away": "TEN",
+"game_id": "202610323"
+},
+{
+"week": 3,
+"home": "PIT",
+"away": "CIN",
+"game_id": "202610328"
+},
+{
+"week": 3,
+"home": "SF",
+"away": "ARI",
+"game_id": "202610331"
+},
+{
+"week": 3,
+"home": "TB",
+"away": "MIN",
+"game_id": "202610333"
+},
+{
+"week": 3,
+"home": "WAS",
+"away": "SEA",
+"game_id": "202610335"
+},
+{
+"week": 4,
+"home": "BAL",
+"away": "TEN",
+"game_id": "202610403"
+},
+{
+"week": 4,
+"home": "BUF",
+"away": "NE",
+"game_id": "202610404"
+},
+{
+"week": 4,
+"home": "CAR",
+"away": "DET",
+"game_id": "202610405"
+},
+{
+"week": 4,
+"home": "CHI",
+"away": "NYJ",
+"game_id": "202610406"
+},
+{
+"week": 4,
+"home": "CIN",
+"away": "JAX",
+"game_id": "202610407"
+},
+{
+"week": 4,
+"home": "CLE",
+"away": "PIT",
+"game_id": "202610408"
+},
+{
+"week": 4,
+"home": "HOU",
+"away": "DAL",
+"game_id": "202610413"
+},
+{
+"week": 4,
+"home": "MIN",
+"away": "MIA",
+"game_id": "202610420"
+},
+{
+"week": 4,
+"home": "NO",
+"away": "ATL",
+"game_id": "202610422"
+},
+{
+"week": 4,
+"home": "NYG",
+"away": "ARI",
+"game_id": "202610423"
+},
+{
+"week": 4,
+"home": "LV",
+"away": "KC",
+"game_id": "202610425"
+},
+{
+"week": 4,
+"home": "PHI",
+"away": "LAR",
+"game_id": "202610426"
+},
+{
+"week": 4,
+"home": "SEA",
+"away": "LAC",
+"game_id": "202610430"
+},
+{
+"week": 4,
+"home": "SF",
+"away": "DEN",
+"game_id": "202610431"
+},
+{
+"week": 4,
+"home": "TB",
+"away": "GB",
+"game_id": "202610433"
+},
+{
+"week": 4,
+"home": "WAS",
+"away": "IND",
+"game_id": "202610435"
+},
+{
+"week": 5,
+"home": "ARI",
+"away": "DET",
+"game_id": "202610501"
+},
+{
+"week": 5,
+"home": "ATL",
+"away": "BAL",
+"game_id": "202610502"
+},
+{
+"week": 5,
+"home": "DAL",
+"away": "TB",
+"game_id": "202610509"
+},
+{
+"week": 5,
+"home": "GB",
+"away": "CHI",
+"game_id": "202610512"
+},
+{
+"week": 5,
+"home": "JAX",
+"away": "PHI",
+"game_id": "202610515"
+},
+{
+"week": 5,
+"home": "MIA",
+"away": "CIN",
+"game_id": "202610519"
+},
+{
+"week": 5,
+"home": "NE",
+"away": "LV",
+"game_id": "202610521"
+},
+{
+"week": 5,
+"home": "NO",
+"away": "MIN",
+"game_id": "202610522"
+},
+{
+"week": 5,
+"home": "NYJ",
+"away": "CLE",
+"game_id": "202610524"
+},
+{
+"week": 5,
+"home": "PIT",
+"away": "IND",
+"game_id": "202610528"
+},
+{
+"week": 5,
+"home": "LAC",
+"away": "DEN",
+"game_id": "202610529"
+},
+{
+"week": 5,
+"home": "SEA",
+"away": "SF",
+"game_id": "202610530"
+},
+{
+"week": 5,
+"home": "LAR",
+"away": "BUF",
+"game_id": "202610532"
+},
+{
+"week": 5,
+"home": "TEN",
+"away": "HOU",
+"game_id": "202610534"
+},
+{
+"week": 5,
+"home": "WAS",
+"away": "NYG",
+"game_id": "202610535"
+},
+{
+"week": 6,
+"home": "ATL",
+"away": "CHI",
+"game_id": "202610602"
+},
+{
+"week": 6,
+"home": "CLE",
+"away": "BAL",
+"game_id": "202610608"
+},
+{
+"week": 6,
+"home": "DAL",
+"away": "SEA",
+"game_id": "202610609"
+},
+{
+"week": 6,
+"home": "DEN",
+"away": "SEA",
+"game_id": "202610610"
+},
+{
+"week": 6,
+"home": "GB",
+"away": "DAL",
+"game_id": "202610612"
+},
+{
+"week": 6,
+"home": "IND",
+"away": "TEN",
+"game_id": "202610614"
+},
+{
+"week": 6,
+"home": "JAX",
+"away": "HOU",
+"game_id": "202610615"
+},
+{
+"week": 6,
+"home": "KC",
+"away": "LAC",
+"game_id": "202610616"
+},
+{
+"week": 6,
+"home": "NE",
+"away": "NYJ",
+"game_id": "202610621"
+},
+{
+"week": 6,
+"home": "NYG",
+"away": "NO",
+"game_id": "202610623"
+},
+{
+"week": 6,
+"home": "LV",
+"away": "BUF",
+"game_id": "202610625"
+},
+{
+"week": 6,
+"home": "PHI",
+"away": "CAR",
+"game_id": "202610626"
+},
+{
+"week": 6,
+"home": "SF",
+"away": "WAS",
+"game_id": "202610631"
+},
+{
+"week": 6,
+"home": "LAR",
+"away": "ARI",
+"game_id": "202610632"
+},
+{
+"week": 6,
+"home": "TB",
+"away": "PIT",
+"game_id": "202610633"
+},
+{
+"week": 7,
+"home": "ARI",
+"away": "DEN",
+"game_id": "202610701"
+},
+{
+"week": 7,
+"home": "ATL",
+"away": "SF",
+"game_id": "202610702"
+},
+{
+"week": 7,
+"home": "BAL",
+"away": "CIN",
+"game_id": "202610703"
+},
+{
+"week": 7,
+"home": "CAR",
+"away": "TB",
+"game_id": "202610705"
+},
+{
+"week": 7,
+"home": "CHI",
+"away": "NE",
+"game_id": "202610706"
+},
+{
+"week": 7,
+"home": "DET",
+"away": "GB",
+"game_id": "202610711"
+},
+{
+"week": 7,
+"home": "HOU",
+"away": "NYG",
+"game_id": "202610713"
+},
+{
+"week": 7,
+"home": "MIN",
+"away": "IND",
+"game_id": "202610720"
+},
+{
+"week": 7,
+"home": "NO",
+"away": "PIT",
+"game_id": "202610722"
+},
+{
+"week": 7,
+"home": "NYJ",
+"away": "MIA",
+"game_id": "202610724"
+},
+{
+"week": 7,
+"home": "LV",
+"away": "LAR",
+"game_id": "202610725"
+},
+{
+"week": 7,
+"home": "PHI",
+"away": "DAL",
+"game_id": "202610726"
+},
+{
+"week": 7,
+"home": "SEA",
+"away": "KC",
+"game_id": "202610730"
+},
+{
+"week": 7,
+"home": "TEN",
+"away": "CLE",
+"game_id": "202610734"
+},
+{
+"week": 8,
+"home": "BUF",
+"away": "BAL",
+"game_id": "202610804"
+},
+{
+"week": 8,
+"home": "CIN",
+"away": "TEN",
+"game_id": "202610807"
+},
+{
+"week": 8,
+"home": "DAL",
+"away": "ARI",
+"game_id": "202610809"
+},
+{
+"week": 8,
+"home": "DEN",
+"away": "KC",
+"game_id": "202610810"
+},
+{
+"week": 8,
+"home": "DET",
+"away": "MIN",
+"game_id": "202610811"
+},
+{
+"week": 8,
+"home": "GB",
+"away": "CAR",
+"game_id": "202610812"
+},
+{
+"week": 8,
+"home": "JAX",
+"away": "IND",
+"game_id": "202610815"
+},
+{
+"week": 8,
+"home": "MIA",
+"away": "NE",
+"game_id": "202610819"
+},
+{
+"week": 8,
+"home": "NYJ",
+"away": "LV",
+"game_id": "202610824"
+},
+{
+"week": 8,
+"home": "PIT",
+"away": "CLE",
+"game_id": "202610828"
+},
+{
+"week": 8,
+"home": "SEA",
+"away": "CHI",
+"game_id": "202610830"
+},
+{
+"week": 8,
+"home": "LAR",
+"away": "LAC",
+"game_id": "202610832"
+},
+{
+"week": 8,
+"home": "TB",
+"away": "ATL",
+"game_id": "202610833"
+},
+{
+"week": 8,
+"home": "WAS",
+"away": "PHI",
+"game_id": "202610835"
+},
+{
+"week": 9,
+"home": "ATL",
+"away": "CIN",
+"game_id": "202610902"
+},
+{
+"week": 9,
+"home": "BAL",
+"away": "JAX",
+"game_id": "202610903"
+},
+{
+"week": 9,
+"home": "CAR",
+"away": "DEN",
+"game_id": "202610905"
+},
+{
+"week": 9,
+"home": "CHI",
+"away": "TB",
+"game_id": "202610906"
+},
+{
+"week": 9,
+"home": "IND",
+"away": "DAL",
+"game_id": "202610914"
+},
+{
+"week": 9,
+"home": "KC",
+"away": "NYJ",
+"game_id": "202610916"
+},
+{
+"week": 9,
+"home": "MIA",
+"away": "DET",
+"game_id": "202610919"
+},
+{
+"week": 9,
+"home": "MIN",
+"away": "BUF",
+"game_id": "202610920"
+},
+{
+"week": 9,
+"home": "NE",
+"away": "GB",
+"game_id": "202610921"
+},
+{
+"week": 9,
+"home": "NO",
+"away": "CLE",
+"game_id": "202610922"
+},
+{
+"week": 9,
+"home": "PHI",
+"away": "NYG",
+"game_id": "202610926"
+},
+{
+"week": 9,
+"home": "LAC",
+"away": "HOU",
+"game_id": "202610929"
+},
+{
+"week": 9,
+"home": "SEA",
+"away": "ARI",
+"game_id": "202610930"
+},
+{
+"week": 9,
+"home": "SF",
+"away": "LV",
+"game_id": "202610931"
+},
+{
+"week": 9,
+"home": "WAS",
+"away": "LAR",
+"game_id": "202610935"
+},
+{
+"week": 10,
+"home": "ARI",
+"away": "LAR",
+"game_id": "202611001"
+},
+{
+"week": 10,
+"home": "ATL",
+"away": "KC",
+"game_id": "202611002"
+},
+{
+"week": 10,
+"home": "BAL",
+"away": "LAC",
+"game_id": "202611003"
+},
+{
+"week": 10,
+"home": "CIN",
+"away": "PIT",
+"game_id": "202611007"
+},
+{
+"week": 10,
+"home": "CLE",
+"away": "HOU",
+"game_id": "202611008"
+},
+{
+"week": 10,
+"home": "DAL",
+"away": "SF",
+"game_id": "202611009"
+},
+{
+"week": 10,
+"home": "DET",
+"away": "NE",
+"game_id": "202611011"
+},
+{
+"week": 10,
+"home": "GB",
+"away": "MIN",
+"game_id": "202611012"
+},
+{
+"week": 10,
+"home": "IND",
+"away": "MIA",
+"game_id": "202611014"
+},
+{
+"week": 10,
+"home": "NO",
+"away": "CAR",
+"game_id": "202611022"
+},
+{
+"week": 10,
+"home": "NYG",
+"away": "WAS",
+"game_id": "202611023"
+},
+{
+"week": 10,
+"home": "NYJ",
+"away": "BUF",
+"game_id": "202611024"
+},
+{
+"week": 10,
+"home": "LV",
+"away": "SEA",
+"game_id": "202611025"
+},
+{
+"week": 10,
+"home": "TEN",
+"away": "JAX",
+"game_id": "202611034"
+},
+{
+"week": 11,
+"home": "BUF",
+"away": "MIA",
+"game_id": "202611104"
+},
+{
+"week": 11,
+"home": "CAR",
+"away": "BAL",
+"game_id": "202611105"
+},
+{
+"week": 11,
+"home": "CHI",
+"away": "NO",
+"game_id": "202611106"
+},
+{
+"week": 11,
+"home": "DAL",
+"away": "TEN",
+"game_id": "202611109"
+},
+{
+"week": 11,
+"home": "DEN",
+"away": "LV",
+"game_id": "202611110"
+},
+{
+"week": 11,
+"home": "DET",
+"away": "TB",
+"game_id": "202611111"
+},
+{
+"week": 11,
+"home": "HOU",
+"away": "IND",
+"game_id": "202611113"
+},
+{
+"week": 11,
+"home": "KC",
+"away": "ARI",
+"game_id": "202611116"
+},
+{
+"week": 11,
+"home": "NYG",
+"away": "JAX",
+"game_id": "202611123"
+},
+{
+"week": 11,
+"home": "PHI",
+"away": "PIT",
+"game_id": "202611126"
+},
+{
+"week": 11,
+"home": "LAC",
+"away": "NYJ",
+"game_id": "202611129"
+},
+{
+"week": 11,
+"home": "SF",
+"away": "MIN",
+"game_id": "202611131"
+},
+{
+"week": 11,
+"home": "WAS",
+"away": "CIN",
+"game_id": "202611135"
+},
+{
+"week": 12,
+"home": "ARI",
+"away": "WAS",
+"game_id": "202611201"
+},
+{
+"week": 12,
+"home": "BUF",
+"away": "KC",
+"game_id": "202611204"
+},
+{
+"week": 12,
+"home": "CIN",
+"away": "NO",
+"game_id": "202611207"
+},
+{
+"week": 12,
+"home": "CLE",
+"away": "LV",
+"game_id": "202611208"
+},
+{
+"week": 12,
+"home": "DAL",
+"away": "PHI",
+"game_id": "202611209"
+},
+{
+"week": 12,
+"home": "DET",
+"away": "CHI",
+"game_id": "202611211"
+},
+{
+"week": 12,
+"home": "HOU",
+"away": "BAL",
+"game_id": "202611213"
+},
+{
+"week": 12,
+"home": "IND",
+"away": "NYG",
+"game_id": "202611214"
+},
+{
+"week": 12,
+"home": "JAX",
+"away": "TEN",
+"game_id": "202611215"
+},
+{
+"week": 12,
+"home": "MIA",
+"away": "NYJ",
+"game_id": "202611219"
+},
+{
+"week": 12,
+"home": "MIN",
+"away": "ATL",
+"game_id": "202611220"
+},
+{
+"week": 12,
+"home": "PIT",
+"away": "DEN",
+"game_id": "202611228"
+},
+{
+"week": 12,
+"home": "LAC",
+"away": "NE",
+"game_id": "202611229"
+},
+{
+"week": 12,
+"home": "SF",
+"away": "SEA",
+"game_id": "202611231"
+},
+{
+"week": 12,
+"home": "LAR",
+"away": "GB",
+"game_id": "202611232"
+},
+{
+"week": 12,
+"home": "TB",
+"away": "CAR",
+"game_id": "202611233"
+},
+{
+"week": 13,
+"home": "ARI",
+"away": "PHI",
+"game_id": "202611301"
+},
+{
+"week": 13,
+"home": "ATL",
+"away": "DET",
+"game_id": "202611302"
+},
+{
+"week": 13,
+"home": "CHI",
+"away": "JAX",
+"game_id": "202611306"
+},
+{
+"week": 13,
+"home": "CLE",
+"away": "CIN",
+"game_id": "202611308"
+},
+{
+"week": 13,
+"home": "DEN",
+"away": "MIA",
+"game_id": "202611310"
+},
+{
+"week": 13,
+"home": "MIN",
+"away": "CAR",
+"game_id": "202611320"
+},
+{
+"week": 13,
+"home": "NE",
+"away": "BUF",
+"game_id": "202611321"
+},
+{
+"week": 13,
+"home": "NO",
+"away": "GB",
+"game_id": "202611322"
+},
+{
+"week": 13,
+"home": "NYG",
+"away": "SF",
+"game_id": "202611323"
+},
+{
+"week": 13,
+"home": "PIT",
+"away": "HOU",
+"game_id": "202611328"
+},
+{
+"week": 13,
+"home": "SEA",
+"away": "DAL",
+"game_id": "202611330"
+},
+{
+"week": 13,
+"home": "LAR",
+"away": "KC",
+"game_id": "202611332"
+},
+{
+"week": 13,
+"home": "TB",
+"away": "LAC",
+"game_id": "202611333"
+},
+{
+"week": 13,
+"home": "TEN",
+"away": "WAS",
+"game_id": "202611334"
+},
+{
+"week": 14,
+"home": "BAL",
+"away": "TB",
+"game_id": "202611403"
+},
+{
+"week": 14,
+"home": "CAR",
+"away": "NO",
+"game_id": "202611405"
+},
+{
+"week": 14,
+"home": "CIN",
+"away": "KC",
+"game_id": "202611407"
+},
+{
+"week": 14,
+"home": "CLE",
+"away": "ATL",
+"game_id": "202611408"
+},
+{
+"week": 14,
+"home": "DET",
+"away": "TEN",
+"game_id": "202611411"
+},
+{
+"week": 14,
+"home": "GB",
+"away": "BUF",
+"game_id": "202611412"
+},
+{
+"week": 14,
+"home": "JAX",
+"away": "PIT",
+"game_id": "202611415"
+},
+{
+"week": 14,
+"home": "MIA",
+"away": "CHI",
+"game_id": "202611419"
+},
+{
+"week": 14,
+"home": "NE",
+"away": "MIN",
+"game_id": "202611421"
+},
+{
+"week": 14,
+"home": "NYJ",
+"away": "DEN",
+"game_id": "202611424"
+},
+{
+"week": 14,
+"home": "LV",
+"away": "LAC",
+"game_id": "202611425"
+},
+{
+"week": 14,
+"home": "PHI",
+"away": "IND",
+"game_id": "202611426"
+},
+{
+"week": 14,
+"home": "SEA",
+"away": "NYG",
+"game_id": "202611430"
+},
+{
+"week": 14,
+"home": "SF",
+"away": "LAR",
+"game_id": "202611431"
+},
+{
+"week": 14,
+"home": "WAS",
+"away": "HOU",
+"game_id": "202611435"
+},
+{
+"week": 15,
+"home": "ARI",
+"away": "NYJ",
+"game_id": "202611501"
+},
+{
+"week": 15,
+"home": "BUF",
+"away": "CHI",
+"game_id": "202611504"
+},
+{
+"week": 15,
+"home": "CAR",
+"away": "CIN",
+"game_id": "202611505"
+},
+{
+"week": 15,
+"home": "GB",
+"away": "MIA",
+"game_id": "202611512"
+},
+{
+"week": 15,
+"home": "HOU",
+"away": "JAX",
+"game_id": "202611513"
+},
+{
+"week": 15,
+"home": "KC",
+"away": "NE",
+"game_id": "202611516"
+},
+{
+"week": 15,
+"home": "MIN",
+"away": "DET",
+"game_id": "202611520"
+},
+{
+"week": 15,
+"home": "NYG",
+"away": "CLE",
+"game_id": "202611523"
+},
+{
+"week": 15,
+"home": "LV",
+"away": "DEN",
+"game_id": "202611525"
+},
+{
+"week": 15,
+"home": "PHI",
+"away": "SEA",
+"game_id": "202611526"
+},
+{
+"week": 15,
+"home": "PIT",
+"away": "BAL",
+"game_id": "202611528"
+},
+{
+"week": 15,
+"home": "LAC",
+"away": "SF",
+"game_id": "202611529"
+},
+{
+"week": 15,
+"home": "LAR",
+"away": "DAL",
+"game_id": "202611532"
+},
+{
+"week": 15,
+"home": "TB",
+"away": "NO",
+"game_id": "202611533"
+},
+{
+"week": 15,
+"home": "TEN",
+"away": "IND",
+"game_id": "202611534"
+},
+{
+"week": 15,
+"home": "WAS",
+"away": "ATL",
+"game_id": "202611535"
+},
+{
+"week": 16,
+"home": "ATL",
+"away": "TB",
+"game_id": "202611602"
+},
+{
+"week": 16,
+"home": "BAL",
+"away": "CLE",
+"game_id": "202611603"
+},
+{
+"week": 16,
+"home": "CHI",
+"away": "GB",
+"game_id": "202611606"
+},
+{
+"week": 16,
+"home": "DAL",
+"away": "JAX",
+"game_id": "202611609"
+},
+{
+"week": 16,
+"home": "DEN",
+"away": "BUF",
+"game_id": "202611610"
+},
+{
+"week": 16,
+"home": "DET",
+"away": "NYG",
+"game_id": "202611611"
+},
+{
+"week": 16,
+"home": "IND",
+"away": "CIN",
+"game_id": "202611614"
+},
+{
+"week": 16,
+"home": "KC",
+"away": "SF",
+"game_id": "202611616"
+},
+{
+"week": 16,
+"home": "MIA",
+"away": "LAC",
+"game_id": "202611619"
+},
+{
+"week": 16,
+"home": "MIN",
+"away": "WAS",
+"game_id": "202611620"
+},
+{
+"week": 16,
+"home": "NO",
+"away": "ARI",
+"game_id": "202611622"
+},
+{
+"week": 16,
+"home": "NYJ",
+"away": "NE",
+"game_id": "202611624"
+},
+{
+"week": 16,
+"home": "LV",
+"away": "TEN",
+"game_id": "202611625"
+},
+{
+"week": 16,
+"home": "PHI",
+"away": "HOU",
+"game_id": "202611626"
+},
+{
+"week": 16,
+"home": "PIT",
+"away": "CAR",
+"game_id": "202611628"
+},
+{
+"week": 16,
+"home": "SEA",
+"away": "LAR",
+"game_id": "202611630"
+},
+{
+"week": 17,
+"home": "ARI",
+"away": "LV",
+"game_id": "202611701"
+},
+{
+"week": 17,
+"home": "ATL",
+"away": "NO",
+"game_id": "202611702"
+},
+{
+"week": 17,
+"home": "CAR",
+"away": "SEA",
+"game_id": "202611705"
+},
+{
+"week": 17,
+"home": "CHI",
+"away": "DET",
+"game_id": "202611706"
+},
+{
+"week": 17,
+"home": "CIN",
+"away": "BAL",
+"game_id": "202611707"
+},
+{
+"week": 17,
+"home": "CLE",
+"away": "IND",
+"game_id": "202611708"
+},
+{
+"week": 17,
+"home": "DAL",
+"away": "NYG",
+"game_id": "202611709"
+},
+{
+"week": 17,
+"home": "GB",
+"away": "HOU",
+"game_id": "202611712"
+},
+{
+"week": 17,
+"home": "JAX",
+"away": "WAS",
+"game_id": "202611715"
+},
+{
+"week": 17,
+"home": "MIA",
+"away": "BUF",
+"game_id": "202611719"
+},
+{
+"week": 17,
+"home": "NE",
+"away": "DEN",
+"game_id": "202611721"
+},
+{
+"week": 17,
+"home": "NYJ",
+"away": "MIN",
+"game_id": "202611724"
+},
+{
+"week": 17,
+"home": "LAC",
+"away": "KC",
+"game_id": "202611729"
+},
+{
+"week": 17,
+"home": "SF",
+"away": "PHI",
+"game_id": "202611731"
+},
+{
+"week": 17,
+"home": "TB",
+"away": "LAR",
+"game_id": "202611733"
+},
+{
+"week": 17,
+"home": "TEN",
+"away": "PIT",
+"game_id": "202611734"
+},
+{
+"week": 18,
+"home": "ARI",
+"away": "SF",
+"game_id": "202611801"
+},
+{
+"week": 18,
+"home": "BAL",
+"away": "PIT",
+"game_id": "202611803"
+},
+{
+"week": 18,
+"home": "BUF",
+"away": "NYJ",
+"game_id": "202611804"
+},
+{
+"week": 18,
+"home": "CAR",
+"away": "ATL",
+"game_id": "202611805"
+},
+{
+"week": 18,
+"home": "CIN",
+"away": "CLE",
+"game_id": "202611807"
+},
+{
+"week": 18,
+"home": "DEN",
+"away": "LAC",
+"game_id": "202611810"
+},
+{
+"week": 18,
+"home": "GB",
+"away": "DET",
+"game_id": "202611812"
+},
+{
+"week": 18,
+"home": "HOU",
+"away": "TEN",
+"game_id": "202611813"
+},
+{
+"week": 18,
+"home": "IND",
+"away": "JAX",
+"game_id": "202611814"
+},
+{
+"week": 18,
+"home": "KC",
+"away": "LV",
+"game_id": "202611816"
+},
+{
+"week": 18,
+"home": "MIN",
+"away": "CHI",
+"game_id": "202611820"
+},
+{
+"week": 18,
+"home": "NE",
+"away": "MIA",
+"game_id": "202611821"
+},
+{
+"week": 18,
+"home": "NO",
+"away": "TB",
+"game_id": "202611822"
+},
+{
+"week": 18,
+"home": "NYG",
+"away": "PHI",
+"game_id": "202611823"
+},
+{
+"week": 18,
+"home": "LAR",
+"away": "SEA",
+"game_id": "202611832"
+},
+{
+"week": 18,
+"home": "WAS",
+"away": "DAL",
+"game_id": "202611835"
+}
+]
