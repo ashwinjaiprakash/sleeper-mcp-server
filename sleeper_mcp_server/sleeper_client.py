@@ -85,10 +85,13 @@ class SleeperClient:
         self.rate_limit_delay = rate_limit_delay
         self.max_rate_limit_delay = max_rate_limit_delay
 
-        # Rate limiting state
+        # Rate limiting state. The lock is required, not defensive: the accounting
+        # below spans await points, so concurrent callers (asyncio.gather) would
+        # otherwise read the same timestamps, sleep in parallel, and fire together.
         self._last_request_time = 0.0
         self._request_count = 0
         self._rate_limit_reset_time = 0.0
+        self._rate_limit_lock = asyncio.Lock()
 
         # Player catalog cache (24h TTL)
         self._players_cache: Dict[str, Dict[str, Player]] = {}
@@ -123,31 +126,40 @@ class SleeperClient:
         await self._client.aclose()
     
     async def _wait_for_rate_limit(self) -> None:
-        """Wait if necessary to respect rate limits."""
-        current_time = time.time()
-        
-        # Reset rate limit counter if enough time has passed
-        if current_time >= self._rate_limit_reset_time:
-            self._request_count = 0
-            self._rate_limit_reset_time = current_time + 60  # Reset every minute
-        
-        # Simple rate limiting: max 60 requests per minute
-        if self._request_count >= 60:
-            wait_time = self._rate_limit_reset_time - current_time
-            if wait_time > 0:
-                logger.info(f"Rate limit reached, waiting {wait_time:.2f} seconds")
-                await asyncio.sleep(wait_time)
+        """Wait if necessary to respect rate limits.
+
+        Held under a lock for the whole body. The accounting spans await points,
+        so without it concurrent callers read the same timestamps, compute the
+        same wait, sleep in parallel and fire simultaneously -- neither the
+        per-minute ceiling nor the minimum gap would actually be enforced.
+        """
+        async with self._rate_limit_lock:
+            current_time = time.time()
+
+            # Reset rate limit counter if enough time has passed
+            if current_time >= self._rate_limit_reset_time:
                 self._request_count = 0
-                self._rate_limit_reset_time = time.time() + 60
-        
-        # Ensure minimum delay between requests
-        time_since_last = current_time - self._last_request_time
-        if time_since_last < self.rate_limit_delay:
-            wait_time = self.rate_limit_delay - time_since_last
-            await asyncio.sleep(wait_time)
-        
-        self._last_request_time = time.time()
-        self._request_count += 1
+                self._rate_limit_reset_time = current_time + 60  # Reset every minute
+
+            # Simple rate limiting: max 60 requests per minute
+            if self._request_count >= 60:
+                wait_time = self._rate_limit_reset_time - current_time
+                if wait_time > 0:
+                    logger.info(f"Rate limit reached, waiting {wait_time:.2f} seconds")
+                    await asyncio.sleep(wait_time)
+                    self._request_count = 0
+                    self._rate_limit_reset_time = time.time() + 60
+                # Re-read: the sleep above invalidates current_time for the gap
+                # calculation that follows.
+                current_time = time.time()
+
+            # Ensure minimum delay between requests
+            time_since_last = current_time - self._last_request_time
+            if time_since_last < self.rate_limit_delay:
+                await asyncio.sleep(self.rate_limit_delay - time_since_last)
+
+            self._last_request_time = time.time()
+            self._request_count += 1
     
     async def _make_request(
         self,
