@@ -3,19 +3,22 @@
 import logging
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Any, AsyncIterator, Literal, Optional
+from typing import Any, AsyncIterator, Dict, Literal, Optional
 
 from mcp.server.fastmcp import Context, FastMCP
 from mcp.types import ToolAnnotations
 
-from .sleeper_client import SleeperClient
 from .cache import CacheManager
+from .models import NflState
 from .nfl_state import resolve_default_season, resolve_default_week
+from .providers import FantasyProvider, build_providers
+from .sleeper_client import SleeperClient
+from .tools.intel_tools import IntelTools
 from .tools.league_tools import LeagueTools
+from .tools.lineup_tools import LineupTools
 from .tools.matchup_tools import MatchupTools
 from .tools.player_tools import PlayerTools
 from .tools.projection_tools import ProjectionTools
-from .models import NflState
 
 logger = logging.getLogger(__name__)
 
@@ -30,12 +33,16 @@ class AppContext:
     player: PlayerTools
     matchup: MatchupTools
     projection: ProjectionTools
+    providers: Dict[str, FantasyProvider]
+    intel: IntelTools
+    lineup: LineupTools
 
 
 @asynccontextmanager
 async def lifespan(_server: FastMCP) -> AsyncIterator[AppContext]:
     client = SleeperClient()
     cache = CacheManager()
+    providers = build_providers(client)
     try:
         yield AppContext(
             client=client,
@@ -44,6 +51,9 @@ async def lifespan(_server: FastMCP) -> AsyncIterator[AppContext]:
             player=PlayerTools(client, cache),
             matchup=MatchupTools(client, cache),
             projection=ProjectionTools(client, cache),
+            providers=providers,
+            intel=IntelTools(providers, cache),
+            lineup=LineupTools(providers, cache),
         )
     finally:
         await client.close()
@@ -198,4 +208,50 @@ async def get_draft_board(
     season = season or await _default_season(app)
     return await app.projection.get_draft_board(
         season=season, league_id=league_id, positions=positions, limit=limit
+    )
+
+
+@mcp.tool(title="Scout League", annotations=READ_ONLY)
+async def scout_league(
+    league_id: str,
+    ctx: Context,
+    season: Optional[str] = None,
+    week: Optional[int] = None,
+    platform: Literal["sleeper", "espn"] = "sleeper",
+    focus_team_id: Optional[str] = None,
+) -> dict[str, Any]:
+    """Scout every roster: positional strength and depth, bye exposure, injuries, trade fits."""
+    app = _ctx(ctx)
+    season = season or await _default_season(app)
+    week = week or await _default_week(app)
+    return await app.intel.scout_league(
+        league_id=league_id,
+        season=season,
+        week=week,
+        platform=platform,
+        focus_team_id=focus_team_id,
+    )
+
+
+@mcp.tool(title="Optimize Lineup", annotations=READ_ONLY)
+async def optimize_lineup(
+    league_id: str,
+    team_id: str,
+    ctx: Context,
+    season: Optional[str] = None,
+    week: Optional[int] = None,
+    platform: Literal["sleeper", "espn"] = "sleeper",
+    include_questionable: bool = True,
+) -> dict[str, Any]:
+    """Recommend a starting lineup, scored in the league's own settings, with reasons shown."""
+    app = _ctx(ctx)
+    season = season or await _default_season(app)
+    week = week or await _default_week(app)
+    return await app.lineup.optimize_lineup(
+        league_id=league_id,
+        team_id=team_id,
+        season=season,
+        week=week,
+        platform=platform,
+        include_questionable=include_questionable,
     )
