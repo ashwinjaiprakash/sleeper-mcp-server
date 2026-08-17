@@ -66,4 +66,4 @@ async def test_tool_inventory_is_thirteen_and_no_trade_tools():
         names = {t.name for t in (await client.list_tools()).tools}
     assert "analyze_trade_targets" not in names
     assert "evaluate_roster_needs" not in names
-    assert len(names) == 13
+    assert len(names) == 17

@@ -8,7 +8,7 @@ Fantasy Football API, including rate limiting, retry logic, and proper error han
 import asyncio
 import logging
 import time
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 from urllib.parse import urljoin
 
 import httpx
@@ -85,10 +85,13 @@ class SleeperClient:
         self.rate_limit_delay = rate_limit_delay
         self.max_rate_limit_delay = max_rate_limit_delay
 
-        # Rate limiting state
+        # Rate limiting state. The lock is required, not defensive: the accounting
+        # below spans await points, so concurrent callers (asyncio.gather) would
+        # otherwise read the same timestamps, sleep in parallel, and fire together.
         self._last_request_time = 0.0
         self._request_count = 0
         self._rate_limit_reset_time = 0.0
+        self._rate_limit_lock = asyncio.Lock()
 
         # Player catalog cache (24h TTL)
         self._players_cache: Dict[str, Dict[str, Player]] = {}
@@ -99,6 +102,12 @@ class SleeperClient:
         self._state_cache: Dict[str, NflState] = {}
         self._state_cache_at: Dict[str, float] = {}
         self._state_ttl: float = 3600
+
+        # Weekly projections index, keyed (season, week, season_type). Each entry
+        # is ~9,400 rows, so this exists to avoid refetching and reparsing ~5.6MB.
+        self._proj_cache: Dict[Tuple[str, int, str], Dict[str, Dict[str, Any]]] = {}
+        self._proj_cache_at: Dict[Tuple[str, int, str], float] = {}
+        self._proj_ttl: float = 1800
 
         # HTTP client configuration
         self._client = httpx.AsyncClient(
@@ -123,31 +132,40 @@ class SleeperClient:
         await self._client.aclose()
     
     async def _wait_for_rate_limit(self) -> None:
-        """Wait if necessary to respect rate limits."""
-        current_time = time.time()
-        
-        # Reset rate limit counter if enough time has passed
-        if current_time >= self._rate_limit_reset_time:
-            self._request_count = 0
-            self._rate_limit_reset_time = current_time + 60  # Reset every minute
-        
-        # Simple rate limiting: max 60 requests per minute
-        if self._request_count >= 60:
-            wait_time = self._rate_limit_reset_time - current_time
-            if wait_time > 0:
-                logger.info(f"Rate limit reached, waiting {wait_time:.2f} seconds")
-                await asyncio.sleep(wait_time)
+        """Wait if necessary to respect rate limits.
+
+        Held under a lock for the whole body. The accounting spans await points,
+        so without it concurrent callers read the same timestamps, compute the
+        same wait, sleep in parallel and fire simultaneously -- neither the
+        per-minute ceiling nor the minimum gap would actually be enforced.
+        """
+        async with self._rate_limit_lock:
+            current_time = time.time()
+
+            # Reset rate limit counter if enough time has passed
+            if current_time >= self._rate_limit_reset_time:
                 self._request_count = 0
-                self._rate_limit_reset_time = time.time() + 60
-        
-        # Ensure minimum delay between requests
-        time_since_last = current_time - self._last_request_time
-        if time_since_last < self.rate_limit_delay:
-            wait_time = self.rate_limit_delay - time_since_last
-            await asyncio.sleep(wait_time)
-        
-        self._last_request_time = time.time()
-        self._request_count += 1
+                self._rate_limit_reset_time = current_time + 60  # Reset every minute
+
+            # Simple rate limiting: max 60 requests per minute
+            if self._request_count >= 60:
+                wait_time = self._rate_limit_reset_time - current_time
+                if wait_time > 0:
+                    logger.info(f"Rate limit reached, waiting {wait_time:.2f} seconds")
+                    await asyncio.sleep(wait_time)
+                    self._request_count = 0
+                    self._rate_limit_reset_time = time.time() + 60
+                # Re-read: the sleep above invalidates current_time for the gap
+                # calculation that follows.
+                current_time = time.time()
+
+            # Ensure minimum delay between requests
+            time_since_last = current_time - self._last_request_time
+            if time_since_last < self.rate_limit_delay:
+                await asyncio.sleep(self.rate_limit_delay - time_since_last)
+
+            self._last_request_time = time.time()
+            self._request_count += 1
     
     async def _make_request(
         self,
@@ -434,8 +452,50 @@ class SleeperClient:
         )
         return data or []
 
+    async def get_projections_index(
+        self, season: str, week: int, season_type: str = "regular"
+    ) -> Dict[str, Dict[str, Any]]:
+        """get_projections() keyed by player_id, memoized in-process.
+
+        One week's response is ~9,400 rows / ~5.6MB covering every NFL player,
+        so callers that need lookups must not re-fetch or re-scan it per player.
+        With this, scouting a 14-team league costs one request rather than 14.
+        """
+        key = (season, week, season_type)
+        now = time.time()
+        if key in self._proj_cache and (now - self._proj_cache_at.get(key, 0)) < self._proj_ttl:
+            return self._proj_cache[key]
+
+        rows = await self.get_projections(season, week=week, season_type=season_type)
+        index = {
+            str(row["player_id"]): row
+            for row in rows
+            if row.get("player_id") is not None
+        }
+
+        self._proj_cache[key] = index
+        self._proj_cache_at[key] = now
+        return index
+
+    async def get_schedule(
+        self, season: str, season_type: str = "regular"
+    ) -> List[Dict[str, Any]]:
+        """Get the full NFL game schedule from api.sleeper.com.
+
+        One request returns every game for the season as
+        {status, date, week, home, away, game_id}. Bye weeks are derived from a
+        team's absence in a week, so this is the only schedule source the
+        package needs -- no static table, no second provider.
+        """
+        data = await self._make_request(
+            "GET", f"/schedule/nfl/{season_type}/{season}",
+            base_url="https://api.sleeper.com",
+            headers={"User-Agent": self._BROWSER_UA},
+        )
+        return data or []
+
     # Player endpoints
-    
+
     async def get_players(self, sport: str = "nfl") -> Dict[str, Player]:
         """
         Get all players for a sport.
