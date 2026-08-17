@@ -10,10 +10,11 @@ from mcp.types import ToolAnnotations
 
 from .sleeper_client import SleeperClient
 from .cache import CacheManager
-from .nfl_state import resolve_default_season
+from .nfl_state import resolve_default_season, resolve_default_week
 from .tools.league_tools import LeagueTools
 from .tools.matchup_tools import MatchupTools
 from .tools.player_tools import PlayerTools
+from .tools.projection_tools import ProjectionTools
 from .models import NflState
 
 logger = logging.getLogger(__name__)
@@ -28,6 +29,7 @@ class AppContext:
     league: LeagueTools
     player: PlayerTools
     matchup: MatchupTools
+    projection: ProjectionTools
 
 
 @asynccontextmanager
@@ -41,6 +43,7 @@ async def lifespan(_server: FastMCP) -> AsyncIterator[AppContext]:
             league=LeagueTools(client, cache),
             player=PlayerTools(client, cache),
             matchup=MatchupTools(client, cache),
+            projection=ProjectionTools(client, cache),
         )
     finally:
         await client.close()
@@ -57,6 +60,10 @@ async def _default_season(app: AppContext) -> str:
     return resolve_default_season(await app.client.get_nfl_state())
 
 
+async def _default_week(app: AppContext) -> int:
+    return resolve_default_week(await app.client.get_nfl_state())
+
+
 @mcp.tool(title="NFL State", annotations=READ_ONLY)
 async def get_nfl_state(ctx: Context) -> NflState:
     """Get the current NFL season, week, and season type from Sleeper."""
@@ -64,7 +71,9 @@ async def get_nfl_state(ctx: Context) -> NflState:
 
 
 @mcp.tool(title="User Leagues", annotations=READ_ONLY)
-async def get_user_leagues(username: str, ctx: Context, season: Optional[str] = None) -> dict[str, Any]:
+async def get_user_leagues(
+    username: str, ctx: Context, season: Optional[str] = None
+) -> dict[str, Any]:
     """Get all NFL leagues for a Sleeper username. Defaults to the current season."""
     app = _ctx(ctx)
     season = season or await _default_season(app)
@@ -84,9 +93,13 @@ async def get_league_rosters(league_id: str, ctx: Context) -> dict[str, Any]:
 
 
 @mcp.tool(title="League Rosters with Draft Info", annotations=READ_ONLY)
-async def get_league_rosters_with_draft_info(league_id: str, ctx: Context) -> dict[str, Any]:
+async def get_league_rosters_with_draft_info(
+    league_id: str, ctx: Context
+) -> dict[str, Any]:
     """Get all rosters with draft-position metadata per player."""
-    return await _ctx(ctx).league.get_league_rosters_with_draft_info(league_id=league_id)
+    return await _ctx(ctx).league.get_league_rosters_with_draft_info(
+        league_id=league_id
+    )
 
 
 @mcp.tool(title="League Users", annotations=READ_ONLY)
@@ -109,7 +122,8 @@ async def get_league_draft(league_id: str, ctx: Context) -> dict[str, Any]:
 
 @mcp.tool(title="Search Players", annotations=READ_ONLY)
 async def search_players(
-    query: str, ctx: Context,
+    query: str,
+    ctx: Context,
     position: Optional[Literal["QB", "RB", "WR", "TE", "K", "DEF"]] = None,
 ) -> dict[str, Any]:
     """Search for players by name, with optional position filter."""
@@ -128,13 +142,17 @@ async def get_trending_players(
 
 @mcp.tool(title="Player Stats", annotations=READ_ONLY)
 async def get_player_stats(
-    player_id: str, ctx: Context,
-    season: Optional[str] = None, week: Optional[int] = None,
+    player_id: str,
+    ctx: Context,
+    season: Optional[str] = None,
+    week: Optional[int] = None,
 ) -> dict[str, Any]:
     """Get a player's stats for a season (optionally one week)."""
     app = _ctx(ctx)
     season = season or await _default_season(app)
-    return await app.player.get_player_stats(player_id=player_id, season=season, week=week)
+    return await app.player.get_player_stats(
+        player_id=player_id, season=season, week=week
+    )
 
 
 @mcp.tool(title="Matchups", annotations=READ_ONLY)
@@ -147,3 +165,37 @@ async def get_matchups(league_id: str, week: int, ctx: Context) -> dict[str, Any
 async def get_matchup_scores(league_id: str, week: int, ctx: Context) -> dict[str, Any]:
     """Get real-time scoring for matchups in a specific week."""
     return await _ctx(ctx).matchup.get_matchup_scores(league_id=league_id, week=week)
+
+
+@mcp.tool(title="Player Projections", annotations=READ_ONLY)
+async def get_player_projections(
+    ctx: Context,
+    season: Optional[str] = None,
+    week: Optional[int] = None,
+    league_id: Optional[str] = None,
+    positions: Optional[list[str]] = None,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Weekly player projections, scored in a league's own settings when given a league_id."""
+    app = _ctx(ctx)
+    season = season or await _default_season(app)
+    week = week or await _default_week(app)
+    return await app.projection.get_player_projections(
+        season=season, week=week, league_id=league_id, positions=positions, limit=limit
+    )
+
+
+@mcp.tool(title="Draft Board", annotations=READ_ONLY)
+async def get_draft_board(
+    ctx: Context,
+    season: Optional[str] = None,
+    league_id: Optional[str] = None,
+    positions: Optional[list[str]] = None,
+    limit: int = 100,
+) -> dict[str, Any]:
+    """Season projections joined to ADP, ranked, with value-vs-ADP stated as a rank difference."""
+    app = _ctx(ctx)
+    season = season or await _default_season(app)
+    return await app.projection.get_draft_board(
+        season=season, league_id=league_id, positions=positions, limit=limit
+    )
