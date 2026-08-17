@@ -12,6 +12,12 @@ A Model Context Protocol (MCP) server that provides Claude Desktop with access t
   - Free agent tracking for undrafted players
 - **Player Information**: Search players, get statistics, and trending data
 - **Matchup Analysis**: View current and historical matchups with real-time scoring
+- **Projections and Draft Board**: Weekly and season projections scored in your league's own
+  settings, with ADP and value over replacement
+- **League Scouting**: Positional strength, depth, bye exposure and injury exposure across
+  every roster, plus complementary trade fits
+- **Start/Sit Optimization**: Optimal lineup for your actual roster slots, with the reasoning
+  and the displaced starter shown
 - **Intelligent Caching**: Optimized API usage with TTL-based caching
 - **Rate Limiting**: Respects Sleeper API limits with exponential backoff
 
@@ -94,7 +100,11 @@ Add the following configuration to your Claude Desktop MCP settings file:
         "get_player_stats",
         "get_matchups",
         "get_matchup_scores",
-        "get_nfl_state"
+        "get_nfl_state",
+        "get_player_projections",
+        "get_draft_board",
+        "scout_league",
+        "optimize_lineup"
       ]
     }
   }
@@ -265,6 +275,112 @@ Get the current NFL state including season, week, and season type.
 What's the current NFL week?
 What season are we in?
 ```
+
+### Projection Tools
+
+Projections come from Sleeper's Rotowire consensus feed. One request covers every
+NFL player for a week, so these are cheap to call repeatedly.
+
+When you pass a `league_id`, projections are scored using **that league's own
+`scoring_settings`** rather than an assumed format. This matters: a half-PPR league
+reading a full-PPR board is being told the wrong thing about every pass catcher.
+
+#### `get_player_projections`
+Weekly projections, ranked, with an injury status, opponent, and a `why` breakdown of
+the largest scoring contributions.
+
+**Parameters:**
+- `season` (optional): defaults to the current season
+- `week` (optional): defaults to the current week
+- `league_id` (optional): score in this league's settings instead of default PPR
+- `positions` (optional): filter, e.g. `["RB", "WR"]`
+- `limit` (optional): default 50
+
+**Example Usage:**
+```
+Who are the top projected RBs this week in league 123456789?
+Show me week 5 projections for my league
+```
+
+#### `get_draft_board`
+Season-long projections joined to ADP, ranked by **value over replacement**.
+
+Raw projected points are not comparable across positions — quarterbacks outscore
+everyone in absolute terms while being one-per-team — so with a `league_id` this ranks
+by `projected_points - replacement_points`, where replacement is the worst player at
+that position still starting somewhere in the league. Both operands are in the output.
+
+Positions default to what the league actually starts, read from `roster_positions`, so
+a league with no kicker slot never sees kickers. The ADP column follows the league's
+reception value (`adp_ppr` / `adp_half_ppr` / `adp_std`).
+
+`value_vs_adp` is a stated rank subtraction: `adp_rank - projection_rank`. Positive
+means the projections rank a player higher than the draft room does.
+
+**Parameters:**
+- `season` (optional), `league_id` (optional), `positions` (optional), `limit` (default 100)
+
+**Example Usage:**
+```
+Build me a draft board for league 123456789
+Who's going later than they should in my league?
+```
+
+### Analysis Tools
+
+#### `scout_league`
+Scout every roster in a league at once.
+
+Returns, per team: positional strength and depth in the league's own scoring, rank and
+gap to the league median within this league, bye exposure by future week (starters
+only), and injury exposure with starters listed first. Players with no projection are
+listed in `unscored_players` rather than silently treated as zero.
+
+With `focus_team_id`, adds `trade_fits` — a complementary-need match stating one team's
+measured surplus against another's measured need, with the ranks that justify the
+claim. It reports evidence, not a trade value; see `docs/adr/0003`.
+
+**Parameters:**
+- `league_id` (required)
+- `season`, `week` (optional): default to current
+- `platform` (optional): `"sleeper"` or `"espn"`
+- `focus_team_id` (optional): your roster ID, to get trade fits
+
+**Example Usage:**
+```
+Scout league 123456789 and tell me who's weakest at TE
+Who should I trade with? My roster is 4
+```
+
+#### `optimize_lineup`
+Recommend a starting lineup for one team, scored in the league's own settings.
+
+Each recommended change carries its projected points, the starter it displaces, and a
+`why` breakdown. Two behaviours are deliberate:
+
+- A player with **no projection is never auto-started** — they are excluded and reported
+  in `flags`. A silent zero produces a confidently wrong benching.
+- **Bye weeks come from the NFL schedule**, not from a missing projection row. Absence
+  and bye are different failure modes.
+
+**Parameters:**
+- `league_id`, `team_id` (required)
+- `season`, `week` (optional): default to current
+- `platform` (optional): `"sleeper"` or `"espn"`
+- `include_questionable` (optional, default `true`)
+
+**Example Usage:**
+```
+Optimize my lineup in league 123456789, I'm roster 4
+Who should I start this week? Exclude questionable players
+```
+
+## Multi-platform support
+
+The analysis tools take a `platform` parameter. Sleeper works with no credentials.
+ESPN is not yet implemented; calling it returns an actionable error rather than
+failing, and Sleeper is unaffected. See `docs/adr/0001-platform-adapter-seam.md` and
+`docs/adr/0002-espn-via-thin-async-client.md`.
 
 ## API Rate Limiting and Caching
 
