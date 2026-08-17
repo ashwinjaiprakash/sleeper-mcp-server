@@ -23,6 +23,8 @@ PLAYER_TTL = 3600  # player search, player stats
 TRENDING_TTL = 1800  # trending adds/drops move fast
 MATCHUP_LIVE_TTL = 300  # games in progress
 MATCHUP_FINAL_TTL = 3600  # completed week
+PROJECTIONS_TTL = 1800  # projections move on injury news
+SCHEDULE_TTL = 604800  # fixed at release; only status/date drift, byes never do
 
 
 @dataclass

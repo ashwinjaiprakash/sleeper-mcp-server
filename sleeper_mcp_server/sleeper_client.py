@@ -8,7 +8,7 @@ Fantasy Football API, including rate limiting, retry logic, and proper error han
 import asyncio
 import logging
 import time
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 from urllib.parse import urljoin
 
 import httpx
@@ -102,6 +102,12 @@ class SleeperClient:
         self._state_cache: Dict[str, NflState] = {}
         self._state_cache_at: Dict[str, float] = {}
         self._state_ttl: float = 3600
+
+        # Weekly projections index, keyed (season, week, season_type). Each entry
+        # is ~9,400 rows, so this exists to avoid refetching and reparsing ~5.6MB.
+        self._proj_cache: Dict[Tuple[str, int, str], Dict[str, Dict[str, Any]]] = {}
+        self._proj_cache_at: Dict[Tuple[str, int, str], float] = {}
+        self._proj_ttl: float = 1800
 
         # HTTP client configuration
         self._client = httpx.AsyncClient(
@@ -446,8 +452,50 @@ class SleeperClient:
         )
         return data or []
 
+    async def get_projections_index(
+        self, season: str, week: int, season_type: str = "regular"
+    ) -> Dict[str, Dict[str, Any]]:
+        """get_projections() keyed by player_id, memoized in-process.
+
+        One week's response is ~9,400 rows / ~5.6MB covering every NFL player,
+        so callers that need lookups must not re-fetch or re-scan it per player.
+        With this, scouting a 14-team league costs one request rather than 14.
+        """
+        key = (season, week, season_type)
+        now = time.time()
+        if key in self._proj_cache and (now - self._proj_cache_at.get(key, 0)) < self._proj_ttl:
+            return self._proj_cache[key]
+
+        rows = await self.get_projections(season, week=week, season_type=season_type)
+        index = {
+            str(row["player_id"]): row
+            for row in rows
+            if row.get("player_id") is not None
+        }
+
+        self._proj_cache[key] = index
+        self._proj_cache_at[key] = now
+        return index
+
+    async def get_schedule(
+        self, season: str, season_type: str = "regular"
+    ) -> List[Dict[str, Any]]:
+        """Get the full NFL game schedule from api.sleeper.com.
+
+        One request returns every game for the season as
+        {status, date, week, home, away, game_id}. Bye weeks are derived from a
+        team's absence in a week, so this is the only schedule source the
+        package needs -- no static table, no second provider.
+        """
+        data = await self._make_request(
+            "GET", f"/schedule/nfl/{season_type}/{season}",
+            base_url="https://api.sleeper.com",
+            headers={"User-Agent": self._BROWSER_UA},
+        )
+        return data or []
+
     # Player endpoints
-    
+
     async def get_players(self, sport: str = "nfl") -> Dict[str, Player]:
         """
         Get all players for a sport.
