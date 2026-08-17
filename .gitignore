@@ -169,3 +169,5 @@ debug_*.py
 
 # Logs
 *.log
+# Claude Code local plugin state
+.claude/*.local.md
